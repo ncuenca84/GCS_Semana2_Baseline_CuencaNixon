@@ -45,6 +45,7 @@ autenticación de usuarios y notificaciones.
 |---------|-----------|-----------|------------------------|
 | REQ-005 | El sistema debe responder a cada operación (registrar / llamar / consultar) en menos de 1 segundo con hasta 1000 turnos en cola. | Rendimiento | Medición local por debajo de 1 s. |
 | REQ-006 | El código debe ejecutarse con Python 3.8+ sin dependencias externas, para asegurar portabilidad y reproducibilidad. | Portabilidad | `python3 src/turnos.py` corre en una instalación estándar. |
+| REQ-007 | El sistema debe permitir consultar el número de turno que está siendo atendido actualmente (turno en curso). | Usabilidad | Tras llamar un turno, el sistema informa el número atendido; añadido **después** de la Baseline v1.0 (cambio controlado). |
 
 ## 6. Trazabilidad
 
