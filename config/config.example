@@ -1,0 +1,23 @@
+# =====================================================================
+# config.example — Plantilla de configuración del Sistema de Turnos
+# ---------------------------------------------------------------------
+# ESTE ARCHIVO ES UN EJEMPLO. No contiene valores reales ni secretos.
+# Para usarlo localmente:
+#     cp config/config.example config/config.local
+# y ajusta los valores. El archivo config.local NO se versiona (.gitignore).
+# =====================================================================
+
+# Prefijo visual que se antepone al número de turno (ej. A001)
+PREFIJO_TURNO=A
+
+# Máximo de turnos permitidos en espera simultáneamente
+LIMITE_COLA=1000
+
+# Mensaje mostrado al iniciar la aplicación
+MENSAJE_BIENVENIDA=Bienvenido al Sistema de Turnos
+
+# Idioma de la interfaz (es / en)
+IDIOMA=es
+
+# Nivel de log (DEBUG / INFO / WARNING / ERROR)
+LOG_LEVEL=INFO
