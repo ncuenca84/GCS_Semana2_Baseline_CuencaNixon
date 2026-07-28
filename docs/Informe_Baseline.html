@@ -4,84 +4,73 @@
 <meta charset="utf-8">
 <title>Mini-informe Baseline v1.0</title>
 <style>
-  @page { size: A4; margin: 1.6cm 1.8cm; }
+  @page { size: A4; margin: 1.5cm 1.9cm; }
   * { box-sizing: border-box; }
-  body { font-family: "Segoe UI", Arial, sans-serif; color: #1a1a1a; font-size: 10.6pt; line-height: 1.4; margin: 0; }
-  h1 { font-size: 17pt; margin: 0 0 2px; color: #0b3d6b; }
-  h2 { font-size: 11.5pt; margin: 13px 0 4px; color: #0b3d6b; border-bottom: 2px solid #dbe6f0; padding-bottom: 2px; }
-  .meta { font-size: 9pt; color: #555; margin-bottom: 8px; }
-  p { margin: 4px 0; text-align: justify; }
-  ul { margin: 4px 0 4px 0; padding-left: 18px; }
+  body { font-family: "Calibri", "Segoe UI", Arial, sans-serif; color: #222; font-size: 10.7pt; line-height: 1.38; margin: 0; }
+  h1 { font-size: 14pt; margin: 0 0 2px; }
+  .sub { font-size: 10pt; color: #444; margin: 0 0 2px; }
+  .datos { font-size: 9.5pt; color: #555; margin-bottom: 10px; }
+  h2 { font-size: 11.3pt; margin: 11px 0 2px; }
+  p { margin: 5px 0; text-align: justify; }
+  ul { margin: 5px 0; padding-left: 20px; }
   li { margin: 2px 0; }
-  table { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin: 4px 0; }
-  th, td { border: 1px solid #c8d4e0; padding: 3px 6px; text-align: left; vertical-align: top; }
-  th { background: #eef4fa; }
-  code { background: #f2f4f7; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
-  .foot { margin-top: 12px; font-size: 8.5pt; color: #777; border-top: 1px solid #ddd; padding-top: 5px; }
-  .tag { display: inline-block; background: #0b3d6b; color: #fff; padding: 1px 7px; border-radius: 10px; font-size: 8.5pt; }
+  code { font-family: Consolas, monospace; font-size: 10pt; color: #333; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 6px 0 10px; }
 </style>
 </head>
 <body>
-  <h1>Mini-informe · Línea Base <span class="tag">Baseline v1.0</span></h1>
-  <div class="meta">
-    <b>Autor:</b> Nixon Cuena &nbsp;·&nbsp; <b>Asignatura:</b> Gestión de la Configuración del Software &nbsp;·&nbsp;
-    <b>Actividad:</b> Semana 2 — Baseline &nbsp;·&nbsp; <b>Fecha:</b> 2026-07-28<br>
-    <b>Proyecto:</b> Sistema de Turnos (depósito de elementos de configuración en Git)
-  </div>
+  <h1>Mini-informe – Línea Base v1.0</h1>
+  <p class="sub">Gestión de la Configuración del Software – Actividad Semana 2</p>
+  <p class="datos"><b>Estudiante:</b> Nixon Cuena &nbsp;|&nbsp; <b>Fecha:</b> 28/07/2026 &nbsp;|&nbsp; <b>Proyecto:</b> Sistema de Turnos</p>
+  <hr>
 
-  <h2>1. Qué definí como baseline y por qué</h2>
+  <h2>¿Qué definí como baseline y por qué?</h2>
   <p>
-    Definí como <b>línea base (Baseline v1.0)</b> el conjunto formado por la especificación de
-    requisitos aprobada (<code>SRS_v1.md</code>), el documento de diseño aprobado
-    (<code>SDD_v1.md</code>) y el <i>build mínimo</i> funcional del Sistema de Turnos
-    (<code>src/turnos.py</code>) con sus pruebas verdes (<code>tests/</code>). Ese estado se
-    congeló con un <b>tag anotado <code>v1.0</code></b>.
+    Para esta práctica armé un proyecto sencillo, un pequeño Sistema de Turnos, y lo usé como
+    excusa para aprender a gestionar la configuración con Git. Como línea base (Baseline v1.0)
+    decidí "congelar" el momento en que ya tenía listos y revisados los tres elementos principales:
+    el documento de requisitos (SRS), el de diseño (SDD) y el código mínimo funcionando con sus
+    pruebas en verde.
   </p>
   <p>
-    Elegí ese punto porque una línea base <b>no es "lo último que tengo", sino "lo aprobado y
-    congelado"</b>: SRS y SDD estaban revisados y coherentes entre sí, y el código pasaba las
-    pruebas de sus requisitos. El tag convierte ese estado en <b>reproducible</b>: con
-    <code>git checkout v1.0</code> cualquier persona reconstruye exactamente la misma versión.
+    Elegí ese punto porque, según entendí en clase, una línea base no es simplemente "lo último que
+    subí", sino "lo que ya está aprobado y no debería cambiar sin control". Por eso lo marqué con un
+    tag (<code>v1.0</code>): así, si necesito volver a esa versión exacta, solo hago
+    <code>git checkout v1.0</code> y tengo el proyecto tal cual estaba. Eso me pareció lo más
+    importante de la actividad: poder reconstruir una versión sin depender de la memoria.
   </p>
 
-  <h2>2. Qué elementos de configuración incluí</h2>
-  <table>
-    <tr><th>Elemento</th><th>Archivo / ubicación</th><th>Rol en la configuración</th></tr>
-    <tr><td>Requisitos (SRS)</td><td>docs/SRS/SRS_v1.md</td><td>4 RF + 2 RNF con criterios de aceptación y trazabilidad</td></tr>
-    <tr><td>Diseño (SDD)</td><td>docs/SDD/SDD_v1.md</td><td>Arquitectura en capas, componentes y decisiones técnicas</td></tr>
-    <tr><td>Código fuente</td><td>src/turnos.py</td><td>Implementación mínima del Sistema de Turnos (cola FIFO)</td></tr>
-    <tr><td>Pruebas</td><td>tests/test_turnos.py</td><td>Validan REQ-001..REQ-004</td></tr>
-    <tr><td>Configuración</td><td>config/config.example</td><td>Plantilla controlada, sin valores reales (el real se ignora en .gitignore)</td></tr>
-    <tr><td>Automatización</td><td>scripts/crear_baseline.sh</td><td>Crea y publica el tag de la línea base</td></tr>
-    <tr><td>Trazabilidad</td><td>CHANGELOG.md · tags · historial de commits</td><td>Bitácora de cambios y punto congelado v1.0</td></tr>
-  </table>
-  <p>
-    El historial usa mensajes convencionales (<code>chore:</code>, <code>docs:</code>,
-    <code>feat:</code>, <code>test:</code>) y el cambio posterior a la baseline
-    (<b>REQ-007</b>) se realizó en la rama <code>change/REQ-007</code> e integró por merge,
-    evidenciando que ocurre <b>después</b> del congelamiento.
-  </p>
-
-  <h2>3. Qué riesgo se reduce con esta práctica</h2>
+  <h2>¿Qué elementos de configuración incluí?</h2>
+  <p>Dentro del repositorio organicé los siguientes elementos:</p>
   <ul>
-    <li><b>Irreproducibilidad:</b> el tag <code>v1.0</code> permite reconstruir la versión exacta;
-        se evita el "en mi máquina funcionaba" y el no saber qué se entregó.</li>
-    <li><b>Pérdida de trazabilidad:</b> commits atómicos + CHANGELOG + matriz requisito↔diseño↔prueba
-        permiten auditar quién cambió qué y por qué.</li>
-    <li><b>Cambios no controlados (<i>scope creep</i>):</b> los cambios posteriores pasan por rama y
-        merge/PR, no se mezclan silenciosamente con lo aprobado.</li>
-    <li><b>Fuga de secretos y config del entorno:</b> solo se versiona <code>config.example</code>;
-        los valores reales quedan fuera del repositorio.</li>
-    <li><b>Regresiones:</b> las pruebas asociadas a cada requisito detectan si un cambio rompe lo aprobado.</li>
+    <li><b>Requisitos:</b> <code>docs/SRS/SRS_v1.md</code> con 4 requisitos funcionales y 2 no funcionales.</li>
+    <li><b>Diseño:</b> <code>docs/SDD/SDD_v1.md</code> con la arquitectura, los componentes y las decisiones que tomé.</li>
+    <li><b>Código:</b> <code>src/turnos.py</code>, la implementación mínima del sistema.</li>
+    <li><b>Pruebas:</b> <code>tests/test_turnos.py</code> para comprobar que los requisitos se cumplen.</li>
+    <li><b>Configuración de ejemplo:</b> <code>config/config.example</code> (sin datos reales, para no subir información sensible).</li>
+    <li><b>Extras:</b> un <code>README</code>, un <code>CHANGELOG</code> y un script para crear la baseline.</li>
   </ul>
+  <p>
+    Además cuidé el historial: hice varios commits con mensajes claros y, para probar el control de
+    cambios, agregué un requisito nuevo (REQ-007) <b>después</b> de la baseline, en una rama aparte
+    (<code>change/REQ-007</code>) que luego fusioné. Así se nota que ese cambio ocurrió después de
+    congelar la versión.
+  </p>
 
-  <p><b>Verificación de integridad de la baseline:</b> <code>git tag</code> muestra <code>v1.0</code>;
-     <code>git checkout v1.0</code> reconstruye la versión; y
-     <code>python3 -m unittest discover -s tests -v</code> pasa las 4 pruebas.</p>
-
-  <div class="foot">
-    Repositorio: ncuenca84/GCS_Semana2_Baseline_CuencaNixon · Línea base congelada en el tag v1.0 ·
-    Cambio controlado posterior: REQ-007.
-  </div>
+  <h2>¿Qué riesgo se reduce con esto?</h2>
+  <p>
+    Lo que más me quedó claro es que esta forma de trabajar reduce el riesgo de perder el control del
+    proyecto. En concreto:
+  </p>
+  <ul>
+    <li>Ya no pasa el típico "en mi máquina funcionaba": con el tag puedo recuperar la versión exacta.</li>
+    <li>Queda trazabilidad de qué se cambió y cuándo, porque todo está en el historial y en el CHANGELOG.</li>
+    <li>Los cambios nuevos no se mezclan sin querer con lo aprobado, porque pasan por una rama.</li>
+    <li>No se suben contraseñas ni datos reales, porque solo va el archivo de ejemplo.</li>
+  </ul>
+  <p>
+    En resumen, siento que entendí para qué sirve una línea base: da orden, permite auditar el trabajo
+    y hace que el proyecto sea reproducible, que al final es lo que le da calidad y confianza al software.
+  </p>
 </body>
 </html>
